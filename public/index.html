@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Sampah Digital</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- AUTH VIEW -->
+  <section id="auth-view" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-header">
+        <div class="brand-icon">♻️</div>
+        <div>
+          <h1>Bank Sampah Digital</h1>
+          <p>Kelola setoran sampah, saldo, dan tukar poin sembako</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab-btn active" type="button">Masuk</button>
+        <button id="tab-register" class="tab-btn" type="button">Daftar Nasabah</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="form-stack">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" required placeholder="nama@email.com" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" />
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Masuk</button>
+
+        <div class="demo-box">
+          <span>Akun Demo (password: <code>password</code>):</span>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-chip" data-demo-email="admin@banksampah.id">Admin</button>
+            <button type="button" class="btn btn-chip" data-demo-email="petugas@banksampah.id">Petugas</button>
+            <button type="button" class="btn btn-chip" data-demo-email="budi@warga.id">Nasabah (Budi)</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="form-stack hidden">
+        <div class="field">
+          <label for="reg-name">Nama Lengkap</label>
+          <input id="reg-name" type="text" required placeholder="Nama warga" />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" required placeholder="warga@email.com" />
+        </div>
+        <div class="field">
+          <label for="reg-password">Password (min. 6 karakter)</label>
+          <input id="reg-password" type="password" minlength="6" required placeholder="••••••" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="reg-phone">No. HP</label>
+            <input id="reg-phone" type="text" placeholder="0812..." />
+          </div>
+          <div class="field">
+            <label for="reg-bank">Lokasi Bank Sampah</label>
+            <select id="reg-bank"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="reg-address">Alamat</label>
+          <input id="reg-address" type="text" placeholder="Alamat tempat tinggal" />
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Daftar Sekarang</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon-sm">♻️</span>
+        <div>
+          <strong>Bank Sampah</strong>
+          <small>Digital System</small>
+        </div>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div id="user-avatar" class="avatar">U</div>
+          <div class="user-meta">
+            <strong id="user-name">-</strong>
+            <span id="user-role-pill" class="role-pill">-</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-outline btn-full" type="button">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Dashboard</h2>
+          <p id="page-subtitle" class="muted">Ringkasan aktivitas</p>
+        </div>
+        <button id="refresh-btn" class="btn btn-outline" type="button">Muat Ulang</button>
+      </header>
+
+      <div id="view-content" class="view-content"></div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
